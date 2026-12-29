@@ -26,12 +26,16 @@ Built by a team of three for COMP 307 (Principles of Web Development) at McGill 
 | UI (JavaScript) | `js/groups/GroupForm.js`, `js/groups/GroupList.js` |
 | Page and styles | `groups.html`, `css/groups.css` |
 
-A few problems I had to solve:
+The group list updates without reloading the page, sorts groups into Today, Tomorrow and Upcoming, and shows each student the one action open to them: Join, Leave, Cancel (host only) or Group Full. The layout adapts to phone screens. It runs on the login, places data and request helpers my teammates built.
 
-- **Two people taking the last seat.** `join_group.php` opens a `BEGIN IMMEDIATE` transaction before it counts members, so joins run one at a time and a group cannot go over its limit. A unique constraint on `(group_id, user_id)` backs up the check for joining twice.
+Problems I worked through:
+
+- **Two people taking the last seat.** `join_group.php` opens a `BEGIN IMMEDIATE` transaction before it counts members, so joins run one at a time and a group cannot go over its limit. Creating a group and adding its host as the first member also happen in one transaction, so there is never a group without a host. A unique constraint on `(group_id, user_id)` backs up the check for joining twice.
 - **Never trusting the browser.** The form limits what can be entered, and the server checks everything again: login, host permission, group size, text length, start time, and whether the group is still open. Each failure returns a matching status code (400, 401, 403, 404, 405, 409).
 - **Time zones.** "Now", "Today" and "Tomorrow" are worked out in Montréal time on both the server and the client, wherever the user's device is set.
-- **Slow replies arriving out of order.** The form looks up Quebec holidays for the chosen date. If the date changes while a lookup is running, the old answer is ignored. If the holiday API is down, the form still works.
+- **Slow replies arriving out of order.** The form warns when the chosen date is a Quebec public holiday, and keeps each year's list so it is fetched only once. If the date changes while a lookup is running, the old answer is ignored. If the holiday API is down, the form still works.
+
+**Testing.** I tested by hand with Chrome DevTools, sending requests the form would not allow: past dates, oversized groups, unknown places, joining twice, creating a group while logged out, and cancelling someone else's group.
 
 ## Tech stack
 
@@ -64,6 +68,5 @@ To use `admin.html`, put your address in `includes/config.php` first.
 ## Credits
 
 - Two teammates built the rest: accounts, Eat & Drink and admin; and favorites. Each source file is labelled with its author (teammates as "Teammate A" and "Teammate B").
-- The team used an LLM for some parts outside Meal Groups, marked `FIX` in the comments.
 - Place data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL.
 - Icons from [Bootstrap Icons](https://icons.getbootstrap.com) (MIT). Font: Source Sans 3.
