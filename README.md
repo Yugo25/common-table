@@ -62,7 +62,6 @@ To use `admin.html`, put your address in `includes/config.php` first.
 ## Known limitations
 
 - Email addresses are not verified, so anyone can register with a McGill-style address.
-- When many people join at the same instant, some get a server error instead of "Group is full". The seat limit still holds.
 - There are no automated tests yet.
 
 ## Credits

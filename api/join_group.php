@@ -40,6 +40,9 @@ if ($groupId === false || $groupId === null || $groupId < 1) {
 $transactionActive = false;
 
 try {
+    // release the read lock left by the login check
+    $statement->closeCursor();
+
     $pdo->exec("BEGIN IMMEDIATE");
     $transactionActive = true;
 
