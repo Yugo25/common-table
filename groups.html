@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Author: Yugo Kawamura (nav line + banner link: Teammate A) -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Groups | Common Table</title>
+    <link rel="stylesheet" href="css/groups.css">
+</head>
+<body>
+    <!-- account information -->
+    <div class="wrap top-line">
+        <nav><a href="index.html">Home</a> · <a href="places.html">Eat &amp; Drink</a> · <a href="groups.html">Meal Groups</a></nav>
+        <div id="account-bar"></div>
+    </div>
+
+    <!-- Common Table banner -->
+    <header class="wrap">
+        <a href="index.html" title="Back to the home page">
+            <img
+                class="banner"
+                src="img/banner.jpg"
+                alt="Common Table: back to the home page"
+            >
+        </a>
+        <div class="banner-strip">
+            Find people to eat with
+        </div>
+    </header>
+    <main class="groups-main">
+        <header class="groups-intro">
+            <h1>Meal Groups</h1>
+            <p>Find people to eat with!</p>
+        </header>
+        <section class="form-section">
+            <h2>Create a Meal Group</h2>
+            <div id="group-form-container"></div>
+        </section>
+
+        <section class="list-section">
+            <h2>Available Groups</h2>
+            <div id="group-list"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { AccountBar } from "./js/auth/AccountBar.js";
+        import { GroupList } from "./js/groups/GroupList.js";
+        import { GroupForm } from "./js/groups/GroupForm.js";
+
+        document.getElementById("account-bar").append(AccountBar());
+        document.getElementById("group-form-container").append(GroupForm());
+        document.getElementById("group-list").append(GroupList());
+    </script>
+</body>
+</html>

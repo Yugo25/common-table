@@ -1,0 +1,12 @@
+# Author: Teammate A
+<FilesMatch "\.(db|sql)$">
+    Require all denied
+</FilesMatch>
+
+# browser must ask the server each time if js/css/html changed , else it keeps running old copies
+# IfModule : skip this part if the server has no mod_headers (else every page gives 500)
+<IfModule mod_headers.c>
+<FilesMatch "\.(js|css|html)$">
+    Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

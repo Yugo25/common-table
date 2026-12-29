@@ -1,0 +1,4 @@
+# local database (accounts, password hashes, session tickets)
+includes/*.db
+includes/*.db-*
+.DS_Store

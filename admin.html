@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Author: Teammate A -->
+<html>
+<head>
+    <meta charset="utf-8">
+    
+    <title>Admin</title>
+    <style>
+        body { max-width: 760px; margin: 0 auto; padding: 1rem; color: #111; font-family: "Source Sans 3", Arial, sans-serif; }
+        
+		h1 { color: #0a56a8; text-transform: uppercase; }
+        h2 { margin-top: 1.5rem; padding: 0.2rem 0.5rem; background: #0a56a8; color: #fff; font-size: 1rem; text-transform: uppercase; }
+        table { border-collapse: collapse; margin-top: 0.5rem; }
+        th, td { padding: 0.3rem 0.75rem; border-bottom: 1px solid #c9d3df; text-align: left; }
+        button { padding: 0.3rem 0.9rem; background: #d3121d; color: #fff; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+        button:hover { background: #a90d17; }
+        button:disabled { opacity: 0.5; cursor: wait; }
+        #account-bar button { padding: 0; background: none; color: #0a56a8; font-weight: 400; text-decoration: underline; }
+        a { color: #0a56a8; }
+    </style>
+</head>
+<body>
+
+	<a href="index.html">Home</a> · <a href="places.html">Eat &amp; Drink</a> · <a href="groups.html">Meal Groups</a>
+    <div id="account-bar"></div>
+    
+
+    <h1>Admin</h1>
+
+    <h2>Overpass servers</h2>
+    <div id="server-status"></div>
+	
+	<h2>Import places</h2>
+    <div id="import-panel"></div>
+	
+	<h2>Group reports</h2>
+    <div id="report-list"></div>
+
+    <script type="module">
+        import { AccountBar } from "./js/auth/AccountBar.js";
+        import { ServerStatus } from "./js/admin/ServerStatus.js";
+		
+	    import { ImportPanel } from "./js/admin/ImportPanel.js";
+
+	    import { ReportList } from "./js/admin/ReportList.js";
+
+
+
+        document.getElementById("account-bar").append(AccountBar());
+        document.getElementById("server-status").append(ServerStatus());
+		
+		document.getElementById("import-panel").append(ImportPanel());
+		
+		document.getElementById("report-list").append(ReportList());
+
+    </script>
+</body>
+</html>

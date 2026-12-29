@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Author: Teammate A -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Common Table</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700;800;900&display=swap");
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #111;
+        font-family: "Source Sans 3", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.45;
+      }
+      a {
+        color: #0a56a8;
+      }
+      a:hover {
+        color: #d3121d;
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      .top-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+        color: #555;
+        font-size: 0.8rem;
+      }
+      #account-bar p {
+        margin: 0;
+      }
+      #account-bar button {
+        padding: 0;
+        background: none;
+        border: 0;
+        color: #0a56a8;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      .banner {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #0a56a8;
+      }
+      .banner-strip {
+        padding: 0.3rem 0.5rem;
+        background: #d3121d;
+        color: #fff;
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .doors {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 8px;
+        background: #0a56a8;
+      }
+      .door {
+        display: block;
+        background: #fff;
+        color: #111;
+        text-decoration: none;
+      }
+      .door img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+      .door strong {
+        display: block;
+        padding: 0.4rem 0.6rem 0;
+        color: #0a56a8;
+        font-size: 1.6rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        text-decoration: underline;
+      }
+      .door span {
+        display: block;
+        padding: 0 0.6rem 0.6rem;
+        color: #555;
+      }
+      .door:hover strong {
+        color: #d3121d;
+      }
+
+      footer {
+        margin-top: 1.5rem;
+        padding-top: 0.75rem;
+        padding-bottom: 2rem;
+        border-top: 3px solid #0a56a8;
+        color: #555;
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 620px) {
+        .doors {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap top-line">
+      <nav>
+        <a href="index.html">Home</a> ·
+        <a href="places.html">Eat &amp; Drink</a> ·
+        <a href="groups.html">Meal Groups</a>
+      </nav>
+      <div id="account-bar"></div>
+    </div>
+
+    <header class="wrap">
+      <img
+        class="banner"
+        src="img/banner.jpg"
+        alt="Common Table: find someone to eat with. Find what's cheap, close, and working."
+      />
+      <div class="banner-strip">Eat cheap near campus. Eat together.</div>
+    </header>
+
+    <main class="wrap">
+      <div class="doors">
+        <a class="door" href="places.html">
+          <img src="img/types/food.jpg" alt="" />
+          <strong>Eat &amp; Drink</strong>
+          <span
+            >Cafés, restaurants, dépanneurs and microwaves near campus, with
+            prices from students.</span
+          >
+        </a>
+        <a class="door" href="groups.html">
+          <img src="img/types/people.jpg" alt="" />
+          <strong>Meal Groups</strong>
+          <span>Find people to eat with, or start your own group.</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="wrap">
+      <p>Common Table : COMP 307 , the 307 three team work</p>
+      <p>
+        Uses:
+        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·
+        <a href="https://date.nager.at">Nager.Date</a> ·
+        <a href="https://icons.getbootstrap.com">Bootstrap Icons</a> · photos
+        from
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Good_Food_Display_-_NCI_Visuals_Online.jpg"
+          >NCI</a
+        >
+        and
+        <a
+          href="https://en.wikipedia.org/wiki/File:Lunch_atop_a_Skyscraper_-_Charles_Clyde_Ebbets.jpg"
+          >Charles C. Ebbets</a
+        >
+        (public domain)
+      </p>
+    </footer>
+
+    <script type="module">
+      import { AccountBar } from "./js/auth/AccountBar.js";
+
+      document.getElementById("account-bar").append(AccountBar());
+    </script>
+  </body>
+</html>

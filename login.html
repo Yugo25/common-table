@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Author: Teammate A -->
+
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Log in</title>
+    <style>
+        body { margin: 0; padding: 2rem 1rem; background: #eaf1f9; color: #111; font-family: "Source Sans 3", Arial, sans-serif; }
+        .card { max-width: 380px; margin: 0 auto; background: #fff; border: 2px solid #0a56a8; }
+        h1 { margin: 0; padding: 0.5rem 1rem; background: #0a56a8; color: #fff; font-size: 1.3rem; text-transform: uppercase; }
+        .card-body { padding: 0.5rem 1rem 1rem; }
+        input { display: block; width: 100%; margin-top: 0.25rem; padding: 0.4rem; border: 1px solid #555; font: inherit; box-sizing: border-box; }
+        button { padding: 0.35rem 1rem; background: #d3121d; color: #fff; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+        button:hover { background: #a90d17; }
+        a { color: #0a56a8; }
+        a:hover { color: #d3121d; }
+        .back { display: block; max-width: 380px; margin: 0 auto 0.75rem; }
+    </style>
+</head>
+
+
+	<body>
+	
+		    <a class="back" href="places.html">Back to Eat &amp; Drink</a>
+
+			<div class="card">
+				<h1>Log in</h1>
+				<div class="card-body" id="login-form"></div>
+			</div>
+
+			<script type="module">
+				import { LoginForm } from "./js/auth/LoginForm.js";
+
+				document.getElementById("login-form").append(LoginForm());
+			</script>
+	</body>
+
+</html>

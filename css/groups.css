@@ -1,0 +1,290 @@
+/* Author: Yugo Kawamura */
+
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap");
+
+/* Common Table colors */
+:root {
+    --main: #0a56a8;
+    --red: #d3121d;
+    --red-dark: #a90d17;
+    --yellow: #ffd400;
+    --white: #ffffff;
+    --ink: #111111;
+    --muted: #555555;
+    --line: #c9d3df;
+    --tint: #eaf1f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: "Source Sans 3", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+/* main page layout */
+.groups-main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+}
+
+.groups-intro {
+    margin-bottom: 28px;
+    border-bottom: 4px solid var(--main);
+    padding-bottom: 16px;
+}
+
+.groups-intro h1 {
+    color: var(--main);
+    font-size: 32px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.groups-intro p {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+/* sections */
+.form-section,
+.list-section {
+    margin-bottom: 32px;
+}
+
+.form-section > h2,
+.list-section > h2 {
+    font-size: 21px;
+    color: var(--main);
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+
+/* create group form */
+#group-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-width: 650px;
+    padding: 24px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+}
+
+#group-form label {
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+#group-form input,
+#group-form select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    background: var(--white);
+    border: 1px solid #999;
+    border-radius: 0;
+    color: var(--ink);
+    font: inherit;
+}
+
+#group-form input:focus,
+#group-form select:focus {
+    border-color: var(--main);
+}
+
+#group-form button {
+    margin-top: 16px;
+    justify-self: start;
+}
+
+/* buttons */
+#group-form button,
+.group-card button {
+    padding: 9px 16px;
+    border: 2px solid var(--red);
+    border-radius: 0;
+    background: var(--red);
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#group-form button:hover,
+.group-card button:hover {
+    background: var(--red-dark);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* day headings */
+.group-day-heading {
+    background: var(--main);
+    color: var(--white);
+    padding: 10px 14px;
+    margin: 24px 0 12px;
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* group cards */
+.group-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--main);
+    padding: 20px;
+    margin-bottom: 14px;
+}
+
+.group-card h2 {
+    color: var(--main);
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.group-card p {
+    margin: 6px 0;
+}
+
+.group-card button {
+    margin-top: 14px;
+    margin-right: 8px;
+}
+
+.group-card .report-button {
+    background: var(--white);
+    color: var(--main);
+    border-color: var(--main);
+}
+
+.group-card .report-button:hover {
+    background: var(--tint);
+}
+
+/* holiday warning */
+.holiday-warning {
+    padding: 12px;
+    background: #fff5d6;
+    border: 1px solid #e7bf59;
+    color: #744b00;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.holiday-warning[hidden] {
+    display: none;
+}
+
+/* keyboard accessibility */
+:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* shared page width */
+.wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* top account bar */
+.top-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+#account-bar p {
+    margin: 0;
+}
+
+#account-bar button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--main);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Common Table banner */
+.banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--main);
+}
+
+.banner-strip {
+    padding: 0.3rem 0.5rem;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* mobile layout */
+@media (max-width: 600px) {
+    .groups-main {
+        padding: 20px 14px 40px;
+    }
+
+    .groups-intro h1 {
+        font-size: 26px;
+    }
+
+    #group-form {
+        padding: 16px;
+    }
+
+    .group-card {
+        padding: 16px;
+    }
+
+    .group-card button {
+        max-width: 100%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .top-line {
+        flex-wrap: wrap;
+    }
+}
